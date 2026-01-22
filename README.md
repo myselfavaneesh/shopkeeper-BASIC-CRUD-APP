@@ -1,52 +1,187 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Shopkeeper - Inventory Management App
 
-# Getting Started
+A mobile inventory management application built with [**React Native**](https://reactnative.dev). Shopkeeper helps you track product stock levels, manage inventory, and monitor low-stock items with an intuitive and user-friendly interface.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 📋 Features
 
-## Step 1: Start Metro
+- **Dashboard View**: Central hub with quick access to all inventory features
+- **All Items List**: View complete inventory with real-time stock levels
+  - Color-coded items (Green for adequate stock, Red for low stock)
+  - Display item names and quantities with units
+- **Low Stock Alerts**: Identify products with stock below threshold
+- **Create & Manage Items**: Add new products to inventory
+- **Edit Items**: Update existing product details
+- **Delete Items**: Remove products from inventory
+- **Bottom Tab Navigation**: Easy navigation between different views (when enabled)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🎯 Core Screens
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### HomeScreen
+Main dashboard with three navigation tabs:
+- **All Items**: Display all products with their current stock levels
+- **Low Stock**: Filter and display items with critically low stock
+- **Create**: Add new products or edit existing ones
 
+### AllItems Screen
+Displays a color-coded list of all inventory items:
+- Green background: Stock is at healthy levels (≥10 units)
+- Red background: Stock is low (<10 units)
+- Shows item name and quantity with unit (kg, etc.)
+
+### CreateScreen
+Full inventory management interface:
+- Add new items with name and stock amount
+- Edit existing items inline
+- Delete items from inventory
+- Real-time form handling
+
+## 🛠️ Tech Stack
+
+- **Framework**: React Native 0.83.1
+- **Language**: JavaScript/JSX
+- **State Management**: React Hooks (useState)
+- **Navigation**: React Navigation (Bottom Tabs)
+- **Build Tool**: Metro
+- **Testing**: Jest
+- **Code Quality**: ESLint, Prettier
+- **Runtime**: Node.js ≥20
+
+### Dependencies
+- `@react-navigation/bottom-tabs`: Tab-based navigation
+- `@react-navigation/native`: Navigation framework
+- `react-native-gesture-handler`: Gesture handling
+- `react-native-safe-area-context`: Safe area management
+- `react-native-screens`: Optimized screens
+
+## 📦 Getting Started
+
+> **Prerequisites**: Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+
+### Installation
+
+1. **Install Dependencies**
+```sh
+npm install
+# OR
+yarn install
+```
+
+2. **For iOS Only** (Install CocoaPods):
+```sh
+bundle install
+cd ios && bundle exec pod install && cd ..
+```
+
+### Running the App
+
+#### Start Metro (Development Server)
 ```sh
 # Using npm
 npm start
 
-# OR using Yarn
+# Using Yarn
 yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
+#### Run on Android
+In a new terminal:
 ```sh
 # Using npm
 npm run android
 
-# OR using Yarn
+# Using Yarn
 yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
+#### Run on iOS
+In a new terminal:
 ```sh
-bundle install
+# Using npm
+npm run ios
+
+# Using Yarn
+yarn ios
 ```
 
-Then, and every time you update your native dependencies, run:
+## 📁 Project Structure
 
-```sh
-bundle exec pod install
 ```
+shopkeeper/
+├── src/
+│   ├── Navigation/
+│   │   └── BottomTabs.jsx          # Tab navigation setup
+│   └── screens/
+│       ├── HomeScreen.jsx          # Main dashboard
+│       ├── AllItems.jsx            # Inventory list view
+│       └── CreateScreen.jsx        # Create/edit items
+├── android/                        # Android native files
+├── ios/                            # iOS native files
+├── App.jsx                         # App entry point
+├── app.json                        # App configuration
+├── package.json                    # Dependencies & scripts
+├── tsconfig.json                   # TypeScript config
+├── jest.config.js                  # Testing configuration
+├── babel.config.js                 # Babel configuration
+└── metro.config.js                 # Metro bundler config
+```
+
+## 🧪 Testing
+
+Run tests using Jest:
+```sh
+npm test
+# OR
+yarn test
+```
+
+## 📝 Code Quality
+
+### Linting
+Check code quality with ESLint:
+```sh
+npm run lint
+# OR
+yarn lint
+```
+
+### Code Formatting
+The project uses Prettier for consistent code formatting.
+
+## 🎨 UI/UX Features
+
+- **Color-Coded Status**: Visual indicators for stock levels
+  - Green (#72C172): Healthy stock levels
+  - Red (#FF5E5E): Low stock alert
+  - Active buttons: Green highlight with white text
+- **Responsive Layout**: Optimized for various mobile screen sizes
+- **Intuitive Navigation**: Simple tab-based interface
+
+## 📊 Sample Data
+
+The app comes with pre-loaded sample inventory:
+- Wheat (5 kg)
+- Rice (15 kg)
+- Basmati Rice (9 kg)
+- Pulse (50 kg)
+- Corn (19 kg)
+
+## 🚀 Future Enhancements
+
+- Persistent data storage (AsyncStorage/SQLite)
+- Search and filter functionality
+- Stock history and analytics
+- Export inventory reports
+- Multi-warehouse support
+- Barcode scanning
+- Push notifications for low stock
+
+## 📄 License
+
+This project is private and proprietary.
+
+## 👨‍💼 Support
+
+For issues or questions, please refer to the [React Native Documentation](https://reactnative.dev/docs/getting-started) or open an issue in the project repository.
 
 For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
 
